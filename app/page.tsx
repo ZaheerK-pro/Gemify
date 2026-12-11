@@ -1,21 +1,57 @@
 import Link from "next/link";
 
+const highlights = [
+  {
+    title: "Track Goals",
+    description: "Organize daily tasks and milestones in one simple place.",
+  },
+  {
+    title: "Build Streaks",
+    description: "Stay consistent and earn points as you complete activities.",
+  },
+  {
+    title: "Level Up",
+    description: "Watch your progress grow with clear, motivating feedback.",
+  },
+];
+
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center bg-zinc-50 px-6 text-center font-sans dark:bg-black">
-      <div className="max-w-md space-y-6">
-        <div className="space-y-3">
-          <h1 className="text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+    <main className="flex flex-1 flex-col items-center justify-center bg-zinc-50 px-6 py-16 text-center font-sans dark:bg-black">
+      <div className="w-full max-w-2xl space-y-10">
+        <div className="space-y-4">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-900 text-lg font-semibold text-white dark:bg-zinc-50 dark:text-zinc-900">
+            G
+          </div>
+          <h1 className="text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
             Welcome to Gamify
           </h1>
-          <p className="text-base text-zinc-600 dark:text-zinc-400">
-            Something new is on the way.
+          <p className="mx-auto max-w-md text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+            Turn everyday tasks into rewarding progress. Simple habit tracking,
+            points, and milestones designed to keep you moving forward.
           </p>
         </div>
+
+        <div className="grid grid-cols-1 gap-4 text-left sm:grid-cols-3">
+          {highlights.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-950"
+            >
+              <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
+                {item.title}
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                {item.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
         <div>
           <Link
             href="/login"
-            className="inline-flex h-11 items-center justify-center rounded-full bg-zinc-900 px-6 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
+            className="inline-flex h-11 items-center justify-center rounded-full bg-zinc-900 px-8 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
           >
             Login
           </Link>
