@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 
 export default function ForgotPasswordPage() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
+    router.push(`/verify-otp?email=${encodeURIComponent(email)}`);
   }
 
   return (
@@ -39,22 +40,11 @@ export default function ForgotPasswordPage() {
               autoComplete="email"
               required
               value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (submitted) setSubmitted(false);
-              }}
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter email"
               className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:placeholder:text-zinc-500 dark:focus:border-zinc-300"
             />
           </div>
-
-          {submitted && (
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              Reset instructions would be sent to{" "}
-              <span className="font-medium text-zinc-900 dark:text-zinc-100">{email}</span>{" "}
-              (demo — no backend connected yet).
-            </p>
-          )}
 
           <button
             type="submit"
