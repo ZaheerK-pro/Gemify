@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ClipboardEvent, FormEvent, KeyboardEvent, useRef, useState } from "react";
 
-const OTP_LENGTH = 4;
+const OTP_LENGTH = 6;
 
 export function VerifyOtpForm() {
   const searchParams = useSearchParams();
@@ -76,7 +76,7 @@ export function VerifyOtpForm() {
     event.preventDefault();
     const code = digits.join("");
     if (code.length !== OTP_LENGTH) {
-      setError("Please enter the 4-digit verification code.");
+      setError(`Please enter the ${OTP_LENGTH}-digit verification code.`);
       return;
     }
     setError("");
@@ -92,11 +92,11 @@ export function VerifyOtpForm() {
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
           {email ? (
             <>
-              Enter the 4-digit code sent to{" "}
+              Enter the {OTP_LENGTH}-digit code sent to{" "}
               <span className="font-medium text-zinc-900 dark:text-zinc-100">{email}</span>.
             </>
           ) : (
-            "Enter the 4-digit code sent to your email."
+            `Enter the ${OTP_LENGTH}-digit code sent to your email.`
           )}
         </p>
       </div>
@@ -106,7 +106,7 @@ export function VerifyOtpForm() {
           <span className="block text-sm font-medium text-zinc-800 dark:text-zinc-200">
             Verification code
           </span>
-          <div className="grid grid-cols-4 gap-3">
+          <div className="grid grid-cols-6 gap-2">
             {digits.map((digit, index) => (
               <input
                 key={index}
