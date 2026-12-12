@@ -2,16 +2,84 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { ClipboardEvent, FormEvent, KeyboardEvent, useRef, useState } from "react";
+
+const OTP_LENGTH = 4;
 
 export function VerifyOtpForm() {
   const searchParams = useSearchParams();
   const email = searchParams.get("email");
-  const [otp, setOtp] = useState("");
+  const [digits, setDigits] = useState<string[]>(Array(OTP_LENGTH).fill(""));
   const [verified, setVerified] = useState(false);
+  const [error, setError] = useState("");
+  const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
+
+  function updateDigit(index: number, rawValue: string) {
+    const cleaned = rawValue.replace(/\D/g, "");
+    if (!cleaned) {
+      const next = [...digits];
+      next[index] = "";
+      setDigits(next);
+      setVerified(false);
+      setError("");
+      return;
+    }
+
+    const next = [...digits];
+    const chars = cleaned.slice(0, OTP_LENGTH - index).split("");
+    chars.forEach((char, offset) => {
+      next[index + offset] = char;
+    });
+    setDigits(next);
+    setVerified(false);
+    setError("");
+
+    const nextFocusIndex = Math.min(index + chars.length, OTP_LENGTH - 1);
+    inputRefs.current[nextFocusIndex]?.focus();
+  }
+
+  function handleKeyDown(index: number, event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === "Backspace" && !digits[index] && index > 0) {
+      const next = [...digits];
+      next[index - 1] = "";
+      setDigits(next);
+      setVerified(false);
+      setError("");
+      inputRefs.current[index - 1]?.focus();
+    } else if (event.key === "ArrowLeft" && index > 0) {
+      event.preventDefault();
+      inputRefs.current[index - 1]?.focus();
+    } else if (event.key === "ArrowRight" && index < OTP_LENGTH - 1) {
+      event.preventDefault();
+      inputRefs.current[index + 1]?.focus();
+    }
+  }
+
+  function handlePaste(event: ClipboardEvent<HTMLInputElement>) {
+    event.preventDefault();
+    const pasted = event.clipboardData.getData("text").replace(/\D/g, "").slice(0, OTP_LENGTH);
+    if (!pasted) return;
+
+    const next = Array(OTP_LENGTH).fill("");
+    pasted.split("").forEach((char, i) => {
+      next[i] = char;
+    });
+    setDigits(next);
+    setVerified(false);
+    setError("");
+
+    const focusIndex = Math.min(pasted.length, OTP_LENGTH) - 1;
+    inputRefs.current[focusIndex]?.focus();
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const code = digits.join("");
+    if (code.length !== OTP_LENGTH) {
+      setError("Please enter the 4-digit verification code.");
+      return;
+    }
+    setError("");
     setVerified(true);
   }
 
@@ -24,40 +92,46 @@ export function VerifyOtpForm() {
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
           {email ? (
             <>
-              Enter the OTP sent to{" "}
+              Enter the 4-digit code sent to{" "}
               <span className="font-medium text-zinc-900 dark:text-zinc-100">{email}</span>.
             </>
           ) : (
-            "Enter the OTP sent to your email."
+            "Enter the 4-digit code sent to your email."
           )}
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="space-y-1.5">
-          <label
-            htmlFor="otp"
-            className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
-          >
-            OTP
-          </label>
-          <input
-            id="otp"
-            name="otp"
-            type="text"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            maxLength={6}
-            required
-            value={otp}
-            onChange={(e) => {
-              setOtp(e.target.value);
-              if (verified) setVerified(false);
-            }}
-            placeholder="Enter OTP"
-            className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:placeholder:text-zinc-500 dark:focus:border-zinc-300"
-          />
+        <div className="space-y-2">
+          <span className="block text-sm font-medium text-zinc-800 dark:text-zinc-200">
+            Verification code
+          </span>
+          <div className="grid grid-cols-4 gap-3">
+            {digits.map((digit, index) => (
+              <input
+                key={index}
+                ref={(el) => {
+                  inputRefs.current[index] = el;
+                }}
+                type="text"
+                inputMode="numeric"
+                autoComplete={index === 0 ? "one-time-code" : "off"}
+                aria-label={`Digit ${index + 1} of ${OTP_LENGTH}`}
+                maxLength={1}
+                required
+                value={digit}
+                onChange={(e) => updateDigit(index, e.target.value)}
+                onKeyDown={(e) => handleKeyDown(index, e)}
+                onPaste={handlePaste}
+                className="h-12 w-full rounded-lg border border-zinc-300 bg-white text-center font-mono text-lg font-semibold text-zinc-900 focus:border-zinc-900 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:focus:border-zinc-300"
+              />
+            ))}
+          </div>
         </div>
+
+        {error && (
+          <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+        )}
 
         {verified && (
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
