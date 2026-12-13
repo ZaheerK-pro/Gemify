@@ -6,6 +6,7 @@ import { FormEvent, useState } from "react";
 export default function SignUpPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
@@ -75,6 +76,29 @@ export default function SignUpPage() {
 
           <div className="space-y-1.5">
             <label
+              htmlFor="phone"
+              className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
+            >
+              Phone
+            </label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              required
+              value={phone}
+              onChange={(e) => {
+                setPhone(e.target.value);
+                if (submitted) setSubmitted(false);
+              }}
+              placeholder="Enter your phone number"
+              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:placeholder:text-zinc-500 dark:focus:border-zinc-300"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label
               htmlFor="password"
               className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
             >
@@ -102,6 +126,8 @@ export default function SignUpPage() {
               <span className="font-medium text-zinc-900 dark:text-zinc-100">{name}</span>!{" "}
               Signed up with{" "}
               <span className="font-medium text-zinc-900 dark:text-zinc-100">{email}</span>{" "}
+              and{" "}
+              <span className="font-medium text-zinc-900 dark:text-zinc-100">{phone}</span>{" "}
               (demo — no backend connected yet).
             </p>
           )}
