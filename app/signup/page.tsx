@@ -1,26 +1,26 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 
 export default function SignUpPage() {
+  const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [submitted, setSubmitted] = useState(false);
   const [passwordError, setPasswordError] = useState("");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (password !== confirmPassword) {
       setPasswordError("Passwords do not match.");
-      setSubmitted(false);
       return;
     }
     setPasswordError("");
-    setSubmitted(true);
+    router.push(`/verify-otp?phone=${encodeURIComponent(phone)}`);
   }
 
   return (
@@ -50,10 +50,7 @@ export default function SignUpPage() {
               autoComplete="name"
               required
               value={name}
-              onChange={(e) => {
-                setName(e.target.value);
-                if (submitted) setSubmitted(false);
-              }}
+              onChange={(e) => setName(e.target.value)}
               placeholder="Enter your name"
               className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:placeholder:text-zinc-500 dark:focus:border-zinc-300"
             />
@@ -73,10 +70,7 @@ export default function SignUpPage() {
               autoComplete="email"
               required
               value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (submitted) setSubmitted(false);
-              }}
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
               className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:placeholder:text-zinc-500 dark:focus:border-zinc-300"
             />
@@ -96,10 +90,7 @@ export default function SignUpPage() {
               autoComplete="tel"
               required
               value={phone}
-              onChange={(e) => {
-                setPhone(e.target.value);
-                if (submitted) setSubmitted(false);
-              }}
+              onChange={(e) => setPhone(e.target.value)}
               placeholder="Enter your phone number"
               className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:placeholder:text-zinc-500 dark:focus:border-zinc-300"
             />
@@ -121,7 +112,6 @@ export default function SignUpPage() {
               value={password}
               onChange={(e) => {
                 setPassword(e.target.value);
-                if (submitted) setSubmitted(false);
                 if (passwordError) setPasswordError("");
               }}
               placeholder="Enter your password"
@@ -145,7 +135,6 @@ export default function SignUpPage() {
               value={confirmPassword}
               onChange={(e) => {
                 setConfirmPassword(e.target.value);
-                if (submitted) setSubmitted(false);
                 if (passwordError) setPasswordError("");
               }}
               placeholder="Confirm your password"
@@ -156,18 +145,6 @@ export default function SignUpPage() {
           {passwordError && (
             <p className="text-sm text-red-600 dark:text-red-400">
               {passwordError}
-            </p>
-          )}
-
-          {submitted && (
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              Welcome,{" "}
-              <span className="font-medium text-zinc-900 dark:text-zinc-100">{name}</span>!{" "}
-              Signed up with{" "}
-              <span className="font-medium text-zinc-900 dark:text-zinc-100">{email}</span>{" "}
-              and{" "}
-              <span className="font-medium text-zinc-900 dark:text-zinc-100">{phone}</span>{" "}
-              (demo — no backend connected yet).
             </p>
           )}
 
