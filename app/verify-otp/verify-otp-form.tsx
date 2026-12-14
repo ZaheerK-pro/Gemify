@@ -9,6 +9,11 @@ const OTP_LENGTH = 6;
 export function VerifyOtpForm() {
   const searchParams = useSearchParams();
   const email = searchParams.get("email");
+  const phone = searchParams.get("phone");
+  const verificationTarget = phone
+    ? { type: "phone", value: phone }
+    : { type: "email", value: email };
+  const backHref = phone ? "/signup" : "/forgot-password";
   const [digits, setDigits] = useState<string[]>(Array(OTP_LENGTH).fill(""));
   const [verified, setVerified] = useState(false);
   const [error, setError] = useState("");
@@ -87,16 +92,21 @@ export function VerifyOtpForm() {
     <div className="w-full max-w-sm rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
       <div className="mb-6 space-y-1">
         <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-          Verify OTP
+          {verificationTarget.type === "phone"
+            ? "Verify phone number"
+            : "Verify OTP"}
         </h1>
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          {email ? (
+          {verificationTarget.value ? (
             <>
               Enter the {OTP_LENGTH}-digit code sent to{" "}
-              <span className="font-medium text-zinc-900 dark:text-zinc-100">{email}</span>.
+              <span className="font-medium text-zinc-900 dark:text-zinc-100">
+                {verificationTarget.value}
+              </span>
+              .
             </>
           ) : (
-            `Enter the ${OTP_LENGTH}-digit code sent to your email.`
+            `Enter the ${OTP_LENGTH}-digit verification code.`
           )}
         </p>
       </div>
@@ -147,7 +157,7 @@ export function VerifyOtpForm() {
             Verify
           </button>
           <Link
-            href="/forgot-password"
+            href={backHref}
             className="inline-flex h-10 w-full items-center justify-center rounded-full border border-zinc-300 px-5 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-50 dark:hover:bg-zinc-900"
           >
             Back
