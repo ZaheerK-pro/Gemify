@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "./components/theme-toggle";
 
 const highlights = [
   {
@@ -30,6 +31,7 @@ export default function Home() {
           </Link>
 
           <nav className="flex items-center gap-4">
+            <ThemeToggle />
             <Link
               href="/login"
               className="text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
