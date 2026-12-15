@@ -34,6 +34,12 @@ export default function Home() {
           <nav className="flex items-center gap-4">
             <ThemeToggle />
             <Link
+              href="#about"
+              className="hidden text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-900 sm:inline dark:text-zinc-400 dark:hover:text-zinc-50"
+            >
+              About
+            </Link>
+            <Link
               href="/login"
               className="text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
             >
@@ -106,6 +112,43 @@ export default function Home() {
               </div>
             ))}
           </div>
+
+          <section
+            id="about"
+            className="relative overflow-hidden rounded-3xl border border-violet-100 bg-white/90 px-6 py-12 text-center shadow-[0_16px_50px_rgba(124,58,237,0.08)] sm:px-10 dark:border-violet-900/50 dark:bg-zinc-950"
+          >
+            <div className="pointer-events-none absolute -right-20 -top-20 h-52 w-52 rounded-full bg-violet-200/40 blur-3xl dark:bg-violet-500/10" />
+            <div className="relative space-y-5">
+              <span className="inline-flex items-center rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-violet-700 dark:border-violet-900/70 dark:bg-violet-950/50 dark:text-violet-300">
+                About Gamify
+              </span>
+              <h2 className="mx-auto max-w-xl text-3xl font-bold leading-tight tracking-[-0.03em] text-zinc-950 sm:text-4xl dark:text-white">
+                Progress you can see and feel
+              </h2>
+              <p className="mx-auto max-w-xl text-sm leading-7 text-zinc-600 sm:text-base dark:text-zinc-400">
+                Gamify turns small, repeatable actions into meaningful progress
+                with a simple experience that keeps your goals within reach.
+              </p>
+
+              <div className="grid grid-cols-1 gap-3 pt-2 text-left sm:grid-cols-3">
+                <div className="rounded-2xl border border-violet-100 bg-[#f8f7ff] p-4 dark:border-violet-900/50 dark:bg-zinc-900">
+                  <p className="text-lg font-bold text-violet-700 dark:text-violet-300">01</p>
+                  <p className="mt-1 text-sm font-semibold text-zinc-900 dark:text-zinc-100">Set your goals</p>
+                  <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">Choose what matters and break it into tasks.</p>
+                </div>
+                <div className="rounded-2xl border border-violet-100 bg-[#f8f7ff] p-4 dark:border-violet-900/50 dark:bg-zinc-900">
+                  <p className="text-lg font-bold text-violet-700 dark:text-violet-300">02</p>
+                  <p className="mt-1 text-sm font-semibold text-zinc-900 dark:text-zinc-100">Stay consistent</p>
+                  <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">Build streaks with clear daily momentum.</p>
+                </div>
+                <div className="rounded-2xl border border-violet-100 bg-[#f8f7ff] p-4 dark:border-violet-900/50 dark:bg-zinc-900">
+                  <p className="text-lg font-bold text-violet-700 dark:text-violet-300">03</p>
+                  <p className="mt-1 text-sm font-semibold text-zinc-900 dark:text-zinc-100">Celebrate progress</p>
+                  <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">Earn points and unlock new levels.</p>
+                </div>
+              </div>
+            </div>
+          </section>
 
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
