@@ -49,18 +49,45 @@ export default function Home() {
       </header>
 
       <main className="flex flex-1 flex-col items-center justify-center px-6 py-16 text-center">
-        <div className="w-full max-w-2xl space-y-10">
-          <div className="space-y-4">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-900 text-lg font-semibold text-white dark:bg-zinc-50 dark:text-zinc-900">
-              G
-            </div>
-            <h1 className="text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-              Welcome to Gamify
+        <div className="w-full max-w-3xl space-y-10">
+          <div className="space-y-5">
+            <span className="inline-flex items-center rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-semibold text-zinc-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
+              Build habits. Earn progress. Stay motivated.
+            </span>
+            <h1 className="mx-auto max-w-2xl text-4xl font-semibold leading-tight tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-50">
+              Make every goal feel achievable
             </h1>
-            <p className="mx-auto max-w-md text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Turn everyday tasks into rewarding progress. Simple habit tracking,
-              points, and milestones designed to keep you moving forward.
+            <p className="mx-auto max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
+              Gamify turns your daily routines into a clear journey of points,
+              streaks, and milestones so you can see progress and keep moving.
             </p>
+
+            <div className="mx-auto grid max-w-xl grid-cols-3 divide-x divide-zinc-200 rounded-2xl border border-zinc-200 bg-white py-4 shadow-sm dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-950">
+              <div className="px-3">
+                <p className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
+                  500+
+                </p>
+                <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                  Tasks completed
+                </p>
+              </div>
+              <div className="px-3">
+                <p className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
+                  7 days
+                </p>
+                <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                  Avg. streak
+                </p>
+              </div>
+              <div className="px-3">
+                <p className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
+                  12 levels
+                </p>
+                <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                  To master
+                </p>
+              </div>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 text-left sm:grid-cols-3">
