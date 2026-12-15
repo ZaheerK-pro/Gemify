@@ -18,7 +18,8 @@ const highlights = [
 
 export default function Home() {
   return (
-    <div className="flex flex-1 flex-col bg-zinc-50 font-sans dark:bg-black">
+    <div className="relative flex flex-1 flex-col overflow-hidden bg-[#f7f8fc] font-sans dark:bg-[#09090b]">
+      <div className="pointer-events-none absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-300/25 blur-3xl dark:bg-violet-500/10" />
       <header className="border-b border-zinc-200 bg-white/80 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-950/80">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
           <Link href="/" className="flex items-center gap-2.5">
@@ -40,7 +41,7 @@ export default function Home() {
             </Link>
             <Link
               href="/signup"
-              className="inline-flex h-9 items-center justify-center rounded-full bg-zinc-900 px-4 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
+              className="inline-flex h-9 items-center justify-center rounded-full bg-violet-600 px-4 text-sm font-semibold text-white shadow-sm shadow-violet-600/20 transition-colors hover:bg-violet-700 dark:bg-violet-500 dark:text-white dark:hover:bg-violet-400"
             >
               Get Started
             </Link>
@@ -48,23 +49,23 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="flex flex-1 flex-col items-center justify-center px-6 py-16 text-center">
+      <main className="relative flex flex-1 flex-col items-center justify-center px-6 py-16 text-center">
         <div className="w-full max-w-3xl space-y-10">
           <div className="space-y-5">
-            <span className="inline-flex items-center rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-semibold text-zinc-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
+            <span className="inline-flex items-center rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-violet-700 shadow-sm dark:border-violet-900/70 dark:bg-violet-950/50 dark:text-violet-300">
               Build habits. Earn progress. Stay motivated.
             </span>
-            <h1 className="mx-auto max-w-2xl text-4xl font-semibold leading-tight tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-50">
+            <h1 className="mx-auto max-w-2xl text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-zinc-950 sm:text-6xl dark:text-white">
               Make every goal feel achievable
             </h1>
-            <p className="mx-auto max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
+            <p className="mx-auto max-w-xl text-base leading-7 text-zinc-600 sm:text-lg dark:text-zinc-400">
               Gamify turns your daily routines into a clear journey of points,
               streaks, and milestones so you can see progress and keep moving.
             </p>
 
-            <div className="mx-auto grid max-w-xl grid-cols-3 divide-x divide-zinc-200 rounded-2xl border border-zinc-200 bg-white py-4 shadow-sm dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-950">
+            <div className="mx-auto grid max-w-xl grid-cols-3 divide-x divide-violet-100 rounded-2xl border border-violet-100 bg-white/90 py-4 shadow-[0_12px_40px_rgba(124,58,237,0.08)] backdrop-blur-sm dark:divide-violet-950 dark:border-violet-900/60 dark:bg-zinc-950/90 dark:shadow-none">
               <div className="px-3">
-                <p className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
+                <p className="text-xl font-bold text-violet-700 dark:text-violet-300">
                   500+
                 </p>
                 <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
@@ -72,7 +73,7 @@ export default function Home() {
                 </p>
               </div>
               <div className="px-3">
-                <p className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
+                <p className="text-xl font-bold text-violet-700 dark:text-violet-300">
                   7 days
                 </p>
                 <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
@@ -80,7 +81,7 @@ export default function Home() {
                 </p>
               </div>
               <div className="px-3">
-                <p className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
+                <p className="text-xl font-bold text-violet-700 dark:text-violet-300">
                   12 levels
                 </p>
                 <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
@@ -94,9 +95,9 @@ export default function Home() {
             {highlights.map((item) => (
               <div
                 key={item.title}
-                className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-950"
+                className="rounded-2xl border border-violet-100 bg-white/90 p-5 shadow-sm shadow-violet-950/5 dark:border-violet-900/50 dark:bg-zinc-950"
               >
-                <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
+                <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-50">
                   {item.title}
                 </h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
@@ -109,7 +110,7 @@ export default function Home() {
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/signup"
-              className="inline-flex h-11 w-full items-center justify-center rounded-full bg-zinc-900 px-8 text-sm font-medium text-white transition-colors hover:bg-zinc-700 sm:w-auto dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
+              className="inline-flex h-11 w-full items-center justify-center rounded-full bg-violet-600 px-8 text-sm font-semibold text-white shadow-lg shadow-violet-600/20 transition-colors hover:bg-violet-700 sm:w-auto dark:bg-violet-500 dark:text-white dark:hover:bg-violet-400"
             >
               Get Started
             </Link>
