@@ -5,14 +5,20 @@ const highlights = [
   {
     title: "Track Goals",
     description: "Organize daily tasks and milestones in one simple place.",
+    label: "01",
+    icon: "target",
   },
   {
     title: "Build Streaks",
     description: "Stay consistent and earn points as you complete activities.",
+    label: "02",
+    icon: "flame",
   },
   {
     title: "Level Up",
     description: "Watch your progress grow with clear, motivating feedback.",
+    label: "03",
+    icon: "spark",
   },
 ];
 
@@ -91,21 +97,63 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 text-left sm:grid-cols-3">
-            {highlights.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-violet-100 bg-white/90 p-5 shadow-sm shadow-violet-950/5 dark:border-violet-900/50 dark:bg-zinc-950"
-              >
-                <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-50">
-                  {item.title}
-                </h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {item.description}
+          <section
+            id="features"
+            className="rounded-[28px] border border-violet-100 bg-white/70 p-4 text-left shadow-[0_20px_60px_rgba(124,58,237,0.08)] backdrop-blur-sm sm:p-5 dark:border-violet-950/70 dark:bg-zinc-950/70 dark:shadow-none"
+          >
+            <div className="mb-4 flex items-end justify-between px-1">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-violet-600 dark:text-violet-400">
+                  Features
                 </p>
+                <h2 className="mt-1 text-lg font-bold text-zinc-950 dark:text-white">
+                  Your progress, made visible
+                </h2>
               </div>
-            ))}
-          </div>
+              <span className="hidden text-xs font-medium text-zinc-400 sm:block">
+                Built for better habits
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {highlights.map((item) => (
+                <article
+                  key={item.title}
+                  className="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-lg hover:shadow-violet-950/5 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-violet-900"
+                >
+                  <span className="absolute right-4 top-3 text-4xl font-black tracking-tight text-zinc-100 dark:text-zinc-900">
+                    {item.label}
+                  </span>
+                  <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-violet-700 transition-colors group-hover:bg-violet-600 group-hover:text-white dark:bg-violet-950/70 dark:text-violet-300 dark:group-hover:bg-violet-500">
+                    {item.icon === "target" && (
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5">
+                        <circle cx="12" cy="12" r="8" />
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M15 9l4-4" />
+                      </svg>
+                    )}
+                    {item.icon === "flame" && (
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5">
+                        <path d="M13.5 3.5c.5 4-2.5 5-2.5 8 0 1.5 1 2.5 2 3.5 1.5-1 2-2.5 1.5-4.5 3 2 4 4.5 3 7a7 7 0 0 1-13-1.5c0-4 3-6.5 5-9.5" />
+                      </svg>
+                    )}
+                    {item.icon === "spark" && (
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5">
+                        <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" />
+                        <path d="m18.5 15 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" />
+                      </svg>
+                    )}
+                  </div>
+                  <h3 className="mt-4 text-sm font-bold text-zinc-900 dark:text-zinc-50">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    {item.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </section>
 
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
