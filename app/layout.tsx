@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Gamify",
-  description: "Welcome to Gamify",
+  description: "Build habits, earn progress, and stay motivated with Gamify.",
 };
 
 const themeInitScript = `
