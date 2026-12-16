@@ -42,6 +42,12 @@ export default function Home() {
             >
               About
             </Link>
+            <Link
+              href="#features"
+              className="hidden text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-950 sm:block dark:text-zinc-400 dark:hover:text-white"
+            >
+              Features
+            </Link>
             <ThemeToggle />
             <Link
               href="/login"
@@ -61,7 +67,7 @@ export default function Home() {
 
       <main
         id="about"
-        className="relative mx-auto flex w-full max-w-6xl flex-1 items-center px-6 py-12 lg:py-16"
+        className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col items-center px-6 py-12 lg:py-16"
       >
         <div className="grid w-full items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
           <section className="max-w-xl">
@@ -208,6 +214,90 @@ export default function Home() {
             </div>
           </section>
         </div>
+
+        <section id="features" className="mt-24 w-full scroll-mt-20 border-t border-zinc-200 pt-16 dark:border-zinc-800">
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-violet-700 dark:text-violet-300">
+                Built for progress
+              </p>
+              <h2 className="mt-3 max-w-xl text-3xl font-bold tracking-[-0.04em] text-zinc-950 sm:text-4xl dark:text-white">
+                Everything you need to keep moving forward.
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+              Simple systems, clear feedback, and rewarding milestones—all in one focused workspace.
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            <article className="group rounded-[24px] border border-zinc-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-violet-200 hover:shadow-[0_16px_40px_rgba(124,58,237,0.10)] dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-violet-900">
+              <div className="flex h-36 items-center justify-center rounded-2xl bg-violet-50 dark:bg-violet-950/30">
+                <div className="w-[78%] space-y-2 rounded-xl border border-violet-100 bg-white p-3 shadow-sm dark:border-violet-900/60 dark:bg-zinc-950">
+                  <div className="flex items-center justify-between">
+                    <span className="h-2 w-16 rounded-full bg-zinc-200 dark:bg-zinc-800" />
+                    <span className="h-5 w-5 rounded-full bg-violet-600" />
+                  </div>
+                  <div className="h-2 w-full rounded-full bg-violet-100 dark:bg-violet-950" />
+                  <div className="h-2 w-2/3 rounded-full bg-zinc-100 dark:bg-zinc-900" />
+                </div>
+              </div>
+              <div className="mt-5 flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-violet-600 dark:text-violet-400">01</p>
+                  <h3 className="mt-2 text-lg font-bold text-zinc-950 dark:text-white">Plan with purpose</h3>
+                  <p className="mt-2 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+                    Turn big goals into clear daily actions that are easy to start and satisfying to finish.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article className="group rounded-[24px] border border-zinc-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-violet-200 hover:shadow-[0_16px_40px_rgba(124,58,237,0.10)] dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-violet-900">
+              <div className="flex h-36 items-center justify-center gap-3 rounded-2xl bg-orange-50/70 dark:bg-orange-950/20">
+                {[3, 5, 7].map((day, index) => (
+                  <div
+                    key={day}
+                    className={`flex h-20 w-12 flex-col items-center justify-end rounded-full border pb-2 ${
+                      index === 2
+                        ? "border-orange-300 bg-orange-500 text-white"
+                        : "border-orange-100 bg-white text-orange-500 dark:border-orange-950 dark:bg-zinc-950"
+                    }`}
+                  >
+                    <span className="mb-2 text-lg">{index === 2 ? "🔥" : "✓"}</span>
+                    <span className="text-[10px] font-bold">{day}d</span>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-5">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-violet-600 dark:text-violet-400">02</p>
+                <h3 className="mt-2 text-lg font-bold text-zinc-950 dark:text-white">Protect your streak</h3>
+                <p className="mt-2 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+                  See your consistency grow and get a timely nudge before your momentum slips.
+                </p>
+              </div>
+            </article>
+
+            <article className="group rounded-[24px] border border-zinc-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-violet-200 hover:shadow-[0_16px_40px_rgba(124,58,237,0.10)] dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-violet-900">
+              <div className="flex h-36 items-center justify-center rounded-2xl bg-zinc-950 dark:bg-zinc-900">
+                <div className="relative flex h-24 w-24 items-center justify-center rounded-full border-[8px] border-violet-500/20 border-t-violet-400 border-r-violet-400">
+                  <div className="text-center text-white">
+                    <p className="text-xl font-bold">Lv. 12</p>
+                    <p className="text-[9px] text-zinc-400">Master</p>
+                  </div>
+                  <span className="absolute -right-1 top-1 flex h-7 w-7 items-center justify-center rounded-full bg-violet-500 text-xs">✦</span>
+                </div>
+              </div>
+              <div className="mt-5">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-violet-600 dark:text-violet-400">03</p>
+                <h3 className="mt-2 text-lg font-bold text-zinc-950 dark:text-white">Celebrate every level</h3>
+                <p className="mt-2 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+                  Earn XP, unlock milestones, and watch your everyday effort become visible progress.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
       </main>
     </div>
   );
