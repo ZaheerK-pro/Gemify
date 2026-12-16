@@ -17,6 +17,33 @@ const tasks = [
   { title: "Plan tomorrow", detail: "Set yourself up for a great day", points: "+10", done: false },
 ];
 
+const projects = [
+  {
+    title: "30-day wellness reset",
+    category: "Health",
+    detail: "Build a routine that makes you feel your best.",
+    progress: 68,
+    milestones: "4 of 6 milestones",
+    color: "violet",
+  },
+  {
+    title: "Design foundations",
+    category: "Learning",
+    detail: "Grow your skills one lesson at a time.",
+    progress: 42,
+    milestones: "5 of 12 lessons",
+    color: "orange",
+  },
+  {
+    title: "A year of reading",
+    category: "Personal",
+    detail: "Make a little room for a good book each day.",
+    progress: 75,
+    milestones: "9 of 12 books",
+    color: "emerald",
+  },
+];
+
 const navigation = [
   { label: "Overview", href: "/dashboard" },
   { label: "Goals", href: "/dashboard/goals" },
@@ -161,6 +188,98 @@ export default function DashboardPage() {
               <p className="mt-1 text-xs text-zinc-400">One more day to beat your best streak</p>
             </div>
           </aside>
+        </section>
+
+        <section id="projects" className="mt-10 scroll-mt-24">
+          <div className="flex flex-col justify-between gap-3 border-b border-zinc-200 pb-4 sm:flex-row sm:items-end dark:border-zinc-800">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">
+                Bigger picture
+              </p>
+              <h2 className="mt-1 text-xl font-bold text-zinc-950 dark:text-white">
+                Your projects
+              </h2>
+              <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                Bring your goals together and keep moving toward what matters.
+              </p>
+            </div>
+            <Link
+              href="/dashboard/goals"
+              className="text-sm font-semibold text-violet-600 transition-colors hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300"
+            >
+              Explore your goals <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
+            {projects.map((project) => (
+              <article
+                key={project.title}
+                className="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-950"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <span
+                    className={`flex h-10 w-10 items-center justify-center rounded-xl ${
+                      project.color === "violet"
+                        ? "bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300"
+                        : project.color === "orange"
+                          ? "bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300"
+                          : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
+                    }`}
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-5 w-5">
+                      <rect x="4" y="4" width="16" height="16" rx="3" />
+                      <path d="M8 9h8M8 13h5M8 17h3" strokeLinecap="round" />
+                    </svg>
+                  </span>
+                  <span className="rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
+                    {project.category}
+                  </span>
+                </div>
+                <h3 className="mt-4 text-base font-bold text-zinc-950 dark:text-white">
+                  {project.title}
+                </h3>
+                <p className="mt-1 min-h-10 text-sm leading-5 text-zinc-500 dark:text-zinc-400">
+                  {project.detail}
+                </p>
+                <div className="mt-5">
+                  <div className="mb-2 flex items-center justify-between text-xs">
+                    <span className="font-medium text-zinc-500 dark:text-zinc-400">
+                      {project.milestones}
+                    </span>
+                    <span className="font-bold text-zinc-700 dark:text-zinc-200">
+                      {project.progress}%
+                    </span>
+                  </div>
+                  <div
+                    className="h-2 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800"
+                    role="progressbar"
+                    aria-label={`${project.title} progress`}
+                    aria-valuenow={project.progress}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                  >
+                    <div
+                      className={`h-full rounded-full ${
+                        project.color === "violet"
+                          ? "bg-violet-600 dark:bg-violet-500"
+                          : project.color === "orange"
+                            ? "bg-orange-500"
+                            : "bg-emerald-500"
+                      }`}
+                      style={{ width: `${project.progress}%` }}
+                    />
+                  </div>
+                </div>
+                <Link
+                  href="/dashboard/goals"
+                  className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-zinc-600 transition-colors hover:text-violet-600 dark:text-zinc-400 dark:hover:text-violet-400"
+                >
+                  View project <span aria-hidden="true">→</span>
+                </Link>
+              </article>
+            ))}
+          </div>
         </section>
 
       </div>
